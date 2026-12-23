@@ -1,0 +1,11 @@
+@media screen and (prefers-reduced-motion:no-preference) {
+  body {overflow-x:clip}
+  .elastic {position:relative;touch-action:pan-y pinch-zoom}
+  .elastic canvas {position:absolute; display:block; pointer-events:none; z-index:2}
+  .elastic.is-drawing {-webkit-text-fill-color:transparent}
+  .elastic :is(.phrase,em,.ending), h3.elastic {cursor:grab}
+  .elastic.pulling, .elastic.pulling * {cursor:grabbing;user-select:none;-webkit-user-select:none}
+}
+@media print, (prefers-reduced-motion:reduce) {
+  .elastic canvas {display:none}
+}

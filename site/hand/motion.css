@@ -1,0 +1,93 @@
+/* Keep real phrases intact, including the italic face’s long descenders. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  :is(h1,h2) > :is(.phrase,em,.ending) { display:inline-block }
+  :is(h1,h2.enter) > .phrase {
+    animation:lift .78s cubic-bezier(.19,.78,.19,1) backwards;
+  }
+  :is(h1,h2.enter) > :is(em,.ending) {
+    animation:release .93s cubic-bezier(.18,.72,.18,1) .105s backwards;
+  }
+  .lead { animation:follow .75s cubic-bezier(.19,.78,.19,1) .19s backwards }
+  .intro .pill:focus { animation:none }
+  .intro .pill { animation:follow .65s cubic-bezier(.19,.78,.19,1) .26s backwards }
+  .art { animation:arrive 1.35s cubic-bezier(.18,.7,.22,1) backwards }
+  @keyframes lift {
+    from { opacity:0; transform:translateY(.44em); clip-path:inset(-30% -25% 90%) }
+    80% { opacity:1; clip-path:inset(-30% -25% -30%) }
+    to { transform:none; clip-path:inset(-30% -25% -30%) }
+  }
+  @keyframes release {
+    from { opacity:0; transform:translate(.16em,.26em) rotate(1.3deg) }
+    78% { opacity:1 }
+    to { transform:none }
+  }
+  @keyframes follow {
+    from { opacity:.12; transform:translateY(12px) }
+  }
+  @keyframes arrive {
+    from { transform:translate(2.4%,1.25%) rotate(1.2deg) }
+  }
+
+  /* The rules lead into the three research notes, leaving the prose still. */
+  .study article { position:relative; border-color:transparent }
+  .study article::before {
+    content:""; position:absolute; inset:-1px 0 auto; height:1px;
+    background:#19191838; transform-origin:left;
+  }
+  .study article.enter::before { animation:draw-rule .82s cubic-bezier(.18,.72,.18,1) backwards }
+  .study article.enter h3 { animation:follow .6s ease-out backwards }
+  @keyframes draw-rule { from { transform:scaleX(0) } }
+
+  :is(nav a,.line,.email) { position:relative }
+  :is(nav a,.line,.email)::after {
+    content:""; position:absolute; inset:auto 0 -1px; height:1px;
+    background:var(--red); transform:scaleX(0); transform-origin:right;
+    transition:transform .36s cubic-bezier(.2,.7,.2,1);
+  }
+  nav a::after { bottom:-4px }
+  :is(nav a,.line,.email):is(:hover,:focus-visible)::after { transform:scaleX(1);transform-origin:left }
+  .pill:active { scale:.98 }
+  @supports (animation-timeline:view()) {
+    :is(.story figure,.detail) img {
+      animation:drift linear both;
+      animation-timeline:view();
+      animation-range:entry 0% exit 100%;
+    }
+    @keyframes drift {
+      from { transform:translateY(-2.5%) scale(1.055) }
+      to { transform:translateY(2.5%) scale(1.055) }
+    }
+  }
+}
+
+/* Let labels, parts and the sentence share a single highlight. */
+.drive figcaption button {
+  position:relative;
+  padding:10px 3px;
+  margin:-10px -3px;
+  white-space:nowrap;
+  color:inherit;
+}
+.drive figcaption button::after {
+  content:"";
+  position:absolute;
+  bottom:5px;
+  left:3px;
+  right:3px;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .23s;
+}
+.drive figcaption button:is(.part-active,:focus-visible)::after {transform:scaleX(1)}
+.drive figcaption button.part-active {color:#ff865d}
+.drive [data-part] { transition:opacity .22s }
+#mechanism[data-active] .drive [data-part]:not(.part-active) { opacity:.48 }
+.split p [data-part] {transition:box-shadow .25s,color .25s}
+.split p .part-active {color:white;box-shadow:0 1px #ff7040}
+@media(max-width:440px){
+ .drive figcaption{display:flex;justify-content:space-between;font-size:11px}
+ .drive figcaption span:nth-child(n){position:static;transform:none}
+ .drive figcaption button{padding:12px 3px;margin:-12px -3px}
+}

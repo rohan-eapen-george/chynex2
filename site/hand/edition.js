@@ -72,7 +72,12 @@ function playback(stage, button, paint) {
   }
   reduced.addEventListener('change',()=>{paused=reduced.matches;sync()})
   document.addEventListener('visibilitychange',sync)
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage)
+  } else {
+    visible=true
+    sync()
+  }
 }
 if(get('play'))playback(document.querySelector('.drive'),get('play'),illustrate)
 if (get('handStage')) {

@@ -9,7 +9,9 @@
 <link rel="icon" href="favicons/fullywhite_noBackground.png">
 <link rel="preload" href="hand/sans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="hand/italic.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="hand/edition.css?v=4">
+<link rel="stylesheet" href="hand/edition.css?v=7">
+<link rel="stylesheet" href="hand/motion.css">
+<link rel="stylesheet" href="hand/kinetic.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,15 +20,15 @@
 <section class="hero" id="hand">
  <div class="art"><img class="reach" src="hand/curve.webp" alt="Graphite prosthetic hand with fine orange tendons running across the knuckles" width="1920" height="1920" fetchpriority="high"></div>
  <div class="intro">
-  <h1>The human<br><em>touch.</em></h1>
+  <h1><span class="phrase">The human</span><br><em>touch.</em></h1>
   <p class="lead">We’re designing a prosthetic hand around the way human tendons move our fingers.</p>
   <a class="pill" href="#mechanism">See how it works <span aria-hidden="true">↓</span></a>
  </div>
 </section>
 <section class="dark" id="mechanism">
  <div class="split">
- <div><h2>It starts with<br><em>a twist.</em></h2></div>
- <p>A motor twists two strings together. As they wind around each other, they shorten and draw a slider toward the motor. The slider pulls a tendon that bends the finger.</p>
+ <div><h2><span class="phrase">It starts with</span><br><em>a twist.</em></h2></div>
+ <p>A <span data-part="motor">motor</span> twists two <span data-part="strings">strings</span> together. As they wind around each other, they shorten and draw a <span data-part="slider">slider</span> toward the motor. The slider pulls a <span data-part="tendon">tendon</span> that bends the <span data-part="finger">finger</span>.</p>
  </div>
  <figure class="drive">
  <svg viewBox="0 0 1000 260" role="img" aria-label="A motor on the left winds two strings, pulling the slider and tendon to the left and curling the finger on the right.">
@@ -36,22 +38,22 @@
  <g id="pin"><circle r="27" fill="url(#pivot)" stroke="#747371"/><circle r="17" fill="#1c1d1d" stroke="#888"/><circle r="14" fill="url(#metal)"/></g>
  </defs>
  <g fill="url(#metal)" stroke="#757572" stroke-width=".75">
- <rect x="32" y="86" width="140" height="98" rx="9"/><rect x="22" y="100" width="14" height="70" rx="4"/><rect x="156" y="83" width="14" height="104" rx="3"/><rect x="170" y="123" width="34" height="24"/><rect x="197" y="108" width="21" height="54" rx="4"/>
+ <g data-part="motor"><rect x="32" y="86" width="140" height="98" rx="9"/><rect x="22" y="100" width="14" height="70" rx="4"/><rect x="156" y="83" width="14" height="104" rx="3"/><rect x="170" y="123" width="34" height="24"/><rect x="197" y="108" width="21" height="54" rx="4"/></g>
  <rect x="417" y="97" width="179" height="6"/><rect x="417" y="167" width="179" height="6"/>
- <g id="slider"><rect x="484" y="102" width="42" height="66" rx="5"/><rect x="494" y="96" width="8" height="78" rx="1"/></g>
+ <g id="slider" data-part="slider"><rect x="484" y="102" width="42" height="66" rx="5"/><rect x="494" y="96" width="8" height="78" rx="1"/></g>
  <rect x="572" y="124" width="15" height="22" rx="3"/>
  <path d="M632 118H744V152H632Q621 135 632 118"/>
- <g transform="translate(742 135)"><g id="joint"><path d="M0 -21 Q60 -10 122 -21V21Q60 10 0 21Z"/><g transform="translate(122 0)"><g id="tip"><path d="M0 -19Q37 -12 85 -20C132 -23 132 23 85 20Q37 12 0 19Z"/></g><use href="#pin"/></g></g><use href="#pin"/></g>
+ <g data-part="finger" transform="translate(742 135)"><g id="joint"><path d="M0 -21 Q60 -10 122 -21V21Q60 10 0 21Z"/><g transform="translate(122 0)"><g id="tip"><path d="M0 -19Q37 -12 85 -20C132 -23 132 23 85 20Q37 12 0 19Z"/></g><use href="#pin"/></g></g><use href="#pin"/></g>
  </g>
- <g fill="none" stroke-linecap="round"><path id="back" stroke="#a44626" stroke-width="4"/><path id="front" stroke="#ff7040" stroke-width="4"/><path id="tendon" stroke="#ff6232" stroke-width="4"/></g>
+ <g fill="none" stroke-linecap="round"><path data-part="strings" id="back" stroke="#a44626" stroke-width="4"/><path data-part="strings" id="front" stroke="#ff7040" stroke-width="4"/><path data-part="tendon" id="tendon" stroke="#ff6232" stroke-width="4"/></g>
  </svg>
- <figcaption><span>Motor</span><span>String pair</span><span>Slider</span><span>Tendon</span><span>Finger</span></figcaption>
+ <figcaption><span><button type="button" data-select="motor" aria-pressed="false">Motor</button></span><span><button type="button" data-select="strings" aria-pressed="false">String pair</button></span><span><button type="button" data-select="slider" aria-pressed="false">Slider</button></span><span><button type="button" data-select="tendon" aria-pressed="false">Tendon</button></span><span><button type="button" data-select="finger" aria-pressed="false">Finger</button></span></figcaption>
  </figure>
  <div class="footnote"><span>Twisted-string actuation <span class="note">· Simplified diagram</span></span><button type="button" id="play" hidden>Pause motion</button></div>
 </section>
 <section class="story">
  <figure><img src="images/piano.jpeg" loading="lazy" alt="Overlapping exposures of hands moving over piano keys"></figure>
- <div><h2>What would you<br><em>reach for?</em></h2>
+ <div><h2><span class="phrase">What would you</span><br><em>reach for?</em></h2>
  <p>The first notes of a piece you learned by heart. A shirt button. Someone’s hand.</p>
  <p>For people living with limb loss, each of those movements asks something different of a prosthesis. We’re studying how one hand could make them feel familiar again.</p>
  <a class="line" href="research.html">Explore the research <span>↗</span></a></div>
@@ -59,7 +61,7 @@
 <footer id="contact">
  <div class="contact">
   <div class="invitation">
-   <h2>What should we<br><em>test first?</em></h2>
+   <h2><span class="phrase">What should we</span><br><em>test first?</em></h2>
    <p>We’re still working in simulation. Tell us about one everyday movement you’d want this hand to get right.</p>
    <a class="email" href="mailto:rohan@chynex.com?subject=What%20I%E2%80%99d%20test%20first">rohan@chynex.com<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 27 27 5M5 5h22v22"/></svg></a>
   </div>
@@ -70,5 +72,7 @@
   <a href="#top">Back to top ↑</a>
  </div>
 </footer>
-<script type="module" src="hand/edition.js?v=4"></script>
+<script type="module" src="hand/edition.js?v=7"></script>
+<script type="module" src="hand/motion.js"></script>
+<script type="module" src="hand/kinetic.js"></script>
 </body></html>
