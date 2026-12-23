@@ -4,10 +4,14 @@ import {createTSA} from '../tendons/tsa.js?v=display-detail-1';
 import {createGhostHand} from '../tendons/ghost-hand.js?v=ghost-restored';
 // Isolated material study derived from ../cinematic/model.js on 2026-09-23.
 // Geometry, routing and articulation are retained; the production preview is unchanged.
-export async function createHandScene(host,{maxPixelRatio=1.5,includeGhost=true,closeUpStringRadius=.28}={}){
- const tier='original';
+export async function createHandScene(host,{maxPixelRatio=1.5,includeGhost=true,closeUpStringRadius=.28,displayMesh=false}={}){
+ const tier=displayMesh?'standard':'original';
  let finishName='current';
  const paths=['../assembly/assembly.json','../assembly/geometry.bin','../tendons/routes.json','../tendons/palm-bundle.json','../tendons/back-fans.json','../tendons/tsa.json','../tendons/tsa.bin','./outer-hand/ghost-hand.json?v=original-shape','./outer-hand/ghost-hand.bin?v=original-shape','./extensor-clearance.json?v=dark-hand-1'];
+ if(displayMesh){
+  paths[0]='../cinematic/display/assembly-standard.json';
+  paths[1]='../cinematic/display/geometry-standard.bin';
+ }
  if(!includeGhost)paths.splice(7,2);
  const responses=await Promise.all(paths.map(p=>fetch(new URL(p,import.meta.url))));
  if(responses.some(r=>!r.ok)) throw Error('Missing assembly assets');

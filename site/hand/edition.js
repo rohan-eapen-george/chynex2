@@ -75,7 +75,19 @@ function playback(stage, button, paint) {
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage)
 }
 if(get('play'))playback(document.querySelector('.drive'),get('play'),illustrate)
-if(get('handStage')) import('./assembly.js?v=2').then(({init})=>init(playback)).catch(console.error)
+if (get('handStage')) {
+  const retry = get('retryViewer')
+  retry.onclick = () => location.reload()
+  function unavailable(error) {
+    console.error(error)
+    get('handStage').classList.remove('ready')
+    get('inspect').hidden = true
+    get('viewerStatus').textContent = /WebGL/i.test(error.message)
+      ? '3D view requires WebGL 2.' : 'Couldn’t load the 3D hand.'
+    retry.hidden = false
+  }
+  import('./assembly.js?v=3').then(({init}) => init(playback)).catch(unavailable)
+}
 
 // Let the impression spread once, when it reaches the reader.
 const print = document.querySelector('.impression')

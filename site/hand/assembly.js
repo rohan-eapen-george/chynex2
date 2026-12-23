@@ -1,10 +1,10 @@
-import {createHandScene} from '../preview/material-study/model.js'
+import {createHandScene} from '../preview/material-study/model.js?v=display-1'
 export async function init(playback) {
   const host=document.querySelector('#handStage')
   const inspect=document.querySelector('#inspect')
-  const model=await createHandScene(host,{includeGhost:false,maxPixelRatio:2,closeUpStringRadius:1.15})
+  const model=await createHandScene(host,{displayMesh:true,includeGhost:false,maxPixelRatio:2,closeUpStringRadius:1.15})
   let selected=false,progress=0,zoom=0,transition=0
-  let orbit=null,drag=null,queued=0
+  let orbit=null,queued=0
   function paint(t){
     progress=t
     // Coalesce playback, zoom and pointer updates into one draw per frame.
@@ -17,47 +17,108 @@ export async function init(playback) {
     model.frame({x,y,z,distance:790-410*zoom,theta:orbit ? orbit.theta : -.62+.75*t,phi:orbit ? orbit.phi : .1,roll:0,
       curl:.6*t,hardware:1,ghost:0,explode:0,spotlight:zoom,isolated:true})
   }
-  function orient(dx,dy){
-    if(!orbit)orbit={theta:-.62+.75*progress,phi:.1}
-    orbit.theta+=dx
-    orbit.phi=Math.max(-1.35,Math.min(1.35,orbit.phi+dy))
+  const camera = model.camera
+  const pointers = new Map()
+  const clamp = (x, min, max) => Math.min(max, Math.max(min, x))
+  let panX = 0, panY = 0
+  function holdAngle() {
+    if (!orbit) orbit = {theta: -.62 + .75 * progress, phi: .1}
+  }
+  function rotate(dx, dy) {
+    holdAngle()
+    orbit.theta += dx * .008
+    orbit.phi = clamp(orbit.phi + dy * .008, -1.35, 1.35)
     paint(progress)
   }
-  host.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary || e.button!==0)return
+
+  // Move the projection in screen space so dragging follows the pointer
+  // even when the hand is rotated. Keep zoom anchored under the cursor.
+  function reframe(factor, dx = 0, dy = 0, anchor = null) {
+    holdAngle()
+    const rect = host.getBoundingClientRect()
+    const next = clamp(camera.zoom * factor, .65, 4)
+    const scale = next / camera.zoom
+    const ax = anchor ? (anchor.x - rect.left) / rect.width - .5 : 0
+    const ay = anchor ? (anchor.y - rect.top) / rect.height - .5 : 0
+    const limit = .42 * next
+    panX = clamp(ax + (panX - ax) * scale + dx / rect.width, -limit, limit)
+    panY = clamp(ay + (panY - ay) * scale + dy / rect.height, -limit, limit)
+    camera.zoom = next
+    camera.setViewOffset(rect.width, rect.height, -panX * rect.width, -panY * rect.height, rect.width, rect.height)
+    paint(progress)
+  }
+  function center() {
+    camera.zoom = 1
+    panX = panY = 0
+    camera.clearViewOffset()
+    paint(progress)
+  }
+  function reset() {
+    orbit = null
+    center()
+  }
+
+  const midpoint = (a, b) => ({x:(a.x+b.x)/2, y:(a.y+b.y)/2})
+  const separation = (a, b) => Math.max(1, Math.hypot(a.x-b.x, a.y-b.y))
+  host.addEventListener('pointerdown', e => {
+    if (pointers.size >= 2 || e.button > 2) return
+    e.preventDefault()
     host.classList.add('pointer-input')
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,started:false}
     host.setPointerCapture(e.pointerId)
-    if(e.pointerType==='mouse')host.focus({preventScroll:true})
+    if (e.pointerType === 'mouse') host.focus({preventScroll:true})
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY, pan:e.button !== 0 || e.shiftKey})
   })
-  host.addEventListener('pointermove',e=>{
-    if(!drag || drag.id!==e.pointerId)return
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-    if(!drag.started && e.pointerType==='touch' && Math.abs(dx)<5)return
-    drag.started=true
-    drag.x=e.clientX;drag.y=e.clientY
-    if(dx || dy)orient(dx*.008,e.pointerType==='touch'?0:dy*.008)
+  host.addEventListener('pointermove', e => {
+    const prev = pointers.get(e.pointerId)
+    if (!prev) return
+    const next = {x:e.clientX, y:e.clientY, pan:prev.pan}
+    if (pointers.size === 2) {
+      const other = [...pointers.values()].find(point => point !== prev)
+      const before = midpoint(prev, other), after = midpoint(next, other)
+      reframe(separation(next, other) / separation(prev, other), after.x-before.x, after.y-before.y, before)
+    } else if (prev.pan || e.shiftKey) {
+      reframe(1, next.x-prev.x, next.y-prev.y)
+    } else {
+      rotate(next.x-prev.x, next.y-prev.y)
+    }
+    pointers.set(e.pointerId, next)
   })
-  function endDrag(e){if(drag?.id===e.pointerId)drag=null}
-  host.addEventListener('pointerup',endDrag)
-  host.addEventListener('pointercancel',endDrag)
-  host.addEventListener('lostpointercapture',endDrag)
-  host.addEventListener('blur',()=>host.classList.remove('pointer-input'))
-  host.addEventListener('keydown',e=>{
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+    host.addEventListener(event, e => pointers.delete(e.pointerId))
+  }
+  host.addEventListener('contextmenu', e => e.preventDefault())
+  host.addEventListener('dblclick', reset)
+  host.addEventListener('wheel', e => {
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientHeight : 1
+    const delta = e.deltaY * unit
+    if (!delta || (!e.ctrlKey && ((delta < 0 && camera.zoom >= 4) || (delta > 0 && camera.zoom <= .65)))) return
+    e.preventDefault()
+    reframe(Math.exp(-clamp(delta * (e.ctrlKey ? .012 : .002), -.45, .45)), 0, 0, {x:e.clientX,y:e.clientY})
+  }, {passive:false})
+  host.addEventListener('blur', () => host.classList.remove('pointer-input'))
+  host.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    const arrows = {ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}
+    const step = arrows[e.key]
+    if (step && e.shiftKey) reframe(1, ...step)
+    else if (step) rotate(...step)
+    else if (e.key === '+' || e.key === '=') reframe(1.2)
+    else if (e.key === '-') reframe(1/1.2)
+    else if (e.key === 'Home' || e.key === '0') reset()
+    else return
     host.classList.remove('pointer-input')
-    const directions={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}
-    if(e.key==='Home'){e.preventDefault();orbit={theta:-.62,phi:.1};paint(progress)}
-    else if(directions[e.key]){e.preventDefault();orient(...directions[e.key])}
+    e.preventDefault()
   })
-  host.tabIndex=0
+  host.tabIndex = 0
   host.setAttribute('role','region')
-  host.setAttribute('aria-label','Interactive 3D hand. Drag to rotate, or use arrow keys. Press Home to reset the view.')
+  host.setAttribute('aria-label','Interactive 3D hand. Arrow keys rotate, Shift and arrows pan, plus and minus zoom. Home or double-click to recenter.')
   playback(host,null,paint)
   cancelAnimationFrame(queued)
   render()
   host.classList.add('ready')
   inspect.hidden=false
   inspect.onclick=()=>{
+    center()
     selected=!selected
     inspect.textContent=selected?'Show full hand':'Isolate index tendon'
     cancelAnimationFrame(transition)

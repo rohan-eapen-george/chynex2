@@ -79,13 +79,21 @@ footer{background:#eae8e2;padding-block:clamp(68px,7vw,125px) 32px;overflow:hidd
 .base{justify-content:space-between;margin-top:clamp(66px,7vw,116px);border-top:1px solid #19191838;padding-top:28px;font-size:14px}
 .research{padding-top:clamp(160px,16vw,300px)}
 .research .lead{max-width:46ch}
-.assembly{background:#080a09;padding-block:6vw}
+.assembly{background:#080a09;padding-block:max(6vw,70px)}
 .assembly figure{position:relative;aspect-ratio:1;min-width:0}
 .assembly img,#handStage,#handStage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
 .assembly figure:has(.ready) img{visibility:hidden}
-.assembly figcaption{position:absolute;top:calc(100% + 6px);width:100%;text-align:center;font-size:14px;color:#bcbdb8;visibility:hidden}
-#handStage.ready + figcaption{visibility:visible}
-#handStage.ready{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.assembly figcaption{position:absolute;top:calc(100% + 6px);width:100%;text-align:center;color:#bcbdb8;font-size:clamp(12px,1.1vw,14px);text-wrap:balance}
+#retryViewer{margin-left:.5em;text-decoration:underline;text-underline-offset:3px}
+.viewerHelp,.touchHelp,#handStage.ready + figcaption #viewerStatus{display:none}
+#handStage.ready + figcaption .viewerHelp{display:block}
+@media (pointer:coarse){
+ .mouseHelp{display:none}
+ .touchHelp{display:inline}
+ #handStage{max-height:60svh;margin:auto}
+ .assembly figure{max-height:60svh;width:100%}
+}
+#handStage.ready{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #handStage.ready:active{cursor:grabbing}
 #handStage:focus{outline:none}
 .assembly figure:has(#handStage:focus-visible:not(.pointer-input)){outline:2px solid var(--red);outline-offset:2px}
