@@ -1,0 +1,20 @@
+.logo {position:relative}
+.logo img {aspect-ratio:750/284}
+.logo canvas {display:none;position:absolute;left:-8%;width:145%;height:210%;top:-55%;pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .opening header .logo:not(.settled) img {opacity:0}
+  .opening :is(h1 > .phrase,h1 > em,.lead,.intro .pill:not(:focus)) {
+    animation:none;
+    opacity:0;
+    pointer-events:none;
+  }
+  .logo.live {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .logo.live[data-display] {touch-action:pinch-zoom}
+  .logo.live:not([data-display])::after {content:"";position:absolute;inset:-5px 0}
+  .logo.live:not([data-display]):hover::after {right:var(--reach,0px)}
+  .logo.live img {pointer-events:none}
+  .logo.threaded img {opacity:0}
+  .logo.threaded canvas {display:block}
+  .logo.plucked {cursor:grabbing}
+}
+@media (max-width:500px) {header .logo {flex-shrink:0}}

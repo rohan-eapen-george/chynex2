@@ -9,6 +9,8 @@ if ('IntersectionObserver' in window) {
       const el = item.target
       observer.unobserve(el)
       if (reduced.matches || item.boundingClientRect.top < 0) continue
+      // A second heading may already be in view on the short Research hero.
+      if (document.documentElement.classList.contains('opening')) continue
       if (el.closest(':target') && item.boundingClientRect.top < innerHeight * .5) continue
       el.classList.add('enter')
     }

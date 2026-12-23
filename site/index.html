@@ -12,6 +12,32 @@
 <link rel="stylesheet" href="hand/edition.css?v=7">
 <link rel="stylesheet" href="hand/motion.css">
 <link rel="stylesheet" href="hand/kinetic.css">
+<link rel="stylesheet" href="hand/mark.css">
+<link rel="modulepreload" href="hand/mark.js">
+<link rel="modulepreload" href="hand/loom.js">
+<link rel="modulepreload" href="hand/cross.js">
+<link rel="modulepreload" href="hand/mark-paths.js">
+<script>
+  // Reserve the hero before first paint. An unavailable logo must never block reading.
+  if (!location.hash && !document.hidden && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const root = document.documentElement
+    root.classList.add('opening')
+    window.chynexOpening = new Promise(resolve => {
+      function finish() {
+        clearTimeout(fallback)
+        root.classList.remove('opening')
+        document.removeEventListener('logo-ready', finish)
+        document.removeEventListener('visibilitychange', finish)
+        window.removeEventListener('scroll', finish)
+        resolve()
+      }
+      const fallback = setTimeout(finish, 2600)
+      document.addEventListener('logo-ready', finish)
+      document.addEventListener('visibilitychange', finish)
+      window.addEventListener('scroll', finish, {passive:true})
+    })
+  }
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,6 +99,7 @@
  </div>
 </footer>
 <script type="module" src="hand/edition.js?v=7"></script>
-<script type="module" src="hand/motion.js"></script>
-<script type="module" src="hand/kinetic.js"></script>
+<script type="module" src="hand/motion.js?v=2"></script>
+<script type="module" src="hand/kinetic.js?v=2"></script>
+<script type="module" src="hand/mark.js"></script>
 </body></html>

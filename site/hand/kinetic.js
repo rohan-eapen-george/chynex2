@@ -279,5 +279,5 @@ function install(title) {
   window.addEventListener('resize',schedule)
 }
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
-  document.fonts.ready.then(()=>document.querySelectorAll('h1,h2,h3').forEach(install))
+  Promise.all([document.fonts.ready,window.chynexOpening]).then(()=>document.querySelectorAll('h1,h2,h3').forEach(install))
 }
