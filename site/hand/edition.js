@@ -86,7 +86,7 @@ if (get('handStage')) {
       ? '3D view requires WebGL 2.' : 'Couldn’t load the 3D hand.'
     retry.hidden = false
   }
-  import('./assembly.js?v=3').then(({init}) => init(playback)).catch(unavailable)
+  import('./assembly.js?v=4').then(({init}) => init()).catch(unavailable)
 }
 
 // Let the impression spread once, when it reaches the reader.

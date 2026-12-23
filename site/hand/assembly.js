@@ -1,21 +1,34 @@
-import {createHandScene} from '../preview/material-study/model.js?v=display-1'
-export async function init(playback) {
+import {createHandScene} from '../preview/material-study/model.js?v=display-2'
+export async function init() {
   const host=document.querySelector('#handStage')
   const inspect=document.querySelector('#inspect')
   const model=await createHandScene(host,{displayMesh:true,includeGhost:false,maxPixelRatio:2,closeUpStringRadius:1.15})
-  let selected=false,progress=0,zoom=0,transition=0
-  let orbit=null,queued=0
-  function paint(t){
-    progress=t
-    // Coalesce playback, zoom and pointer updates into one draw per frame.
-    if (!queued) queued=requestAnimationFrame(render)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let selected=false, progress=0, zoom=0, transition=null
+  let orbit=null, queued=0, visible=false, last=null, elapsed=0
+
+  // Use one display clock for articulation, camera transitions and input.
+  function requestDraw(){
+    if (!queued && visible && !document.hidden) queued=requestAnimationFrame(render)
   }
-  function render(){
+  function render(now){
     queued=0
+    if (!reduced.matches) {
+      if (last !== null) elapsed += Math.min(100, now-last)
+      progress = (1-Math.cos(elapsed*Math.PI/3500))/2
+      last=now
+    }
+    if (transition) {
+      const {start,from,to}=transition
+      const u=reduced.matches ? 1 : Math.max(0,Math.min(1,(now-start)/850))
+      zoom=from+(to-from)*u*u*(3-2*u)
+      if (u===1) transition=null
+    }
     const t=progress
     const [x,y,z]=[-28,76,19].map((value,i)=>value+(model.actuatorTarget[i]-value)*zoom)
     model.frame({x,y,z,distance:790-410*zoom,theta:orbit ? orbit.theta : -.62+.75*t,phi:orbit ? orbit.phi : .1,roll:0,
       curl:.6*t,hardware:1,ghost:0,explode:0,spotlight:zoom,isolated:true})
+    if (!reduced.matches) requestDraw()
   }
   const camera = model.camera
   const pointers = new Map()
@@ -28,7 +41,7 @@ export async function init(playback) {
     holdAngle()
     orbit.theta += dx * .008
     orbit.phi = clamp(orbit.phi + dy * .008, -1.35, 1.35)
-    paint(progress)
+    requestDraw()
   }
 
   // Move the projection in screen space so dragging follows the pointer
@@ -45,13 +58,13 @@ export async function init(playback) {
     panY = clamp(ay + (panY - ay) * scale + dy / rect.height, -limit, limit)
     camera.zoom = next
     camera.setViewOffset(rect.width, rect.height, -panX * rect.width, -panY * rect.height, rect.width, rect.height)
-    paint(progress)
+    requestDraw()
   }
   function center() {
     camera.zoom = 1
     panX = panY = 0
     camera.clearViewOffset()
-    paint(progress)
+    requestDraw()
   }
   function reset() {
     orbit = null
@@ -112,25 +125,26 @@ export async function init(playback) {
   host.tabIndex = 0
   host.setAttribute('role','region')
   host.setAttribute('aria-label','Interactive 3D hand. Arrow keys rotate, Shift and arrows pan, plus and minus zoom. Home or double-click to recenter.')
-  playback(host,null,paint)
-  cancelAnimationFrame(queued)
-  render()
+  function sync(){
+    cancelAnimationFrame(queued)
+    queued=0
+    last=null
+    requestDraw()
+  }
+  render(performance.now())
   host.classList.add('ready')
   inspect.hidden=false
   inspect.onclick=()=>{
     center()
     selected=!selected
     inspect.textContent=selected?'Show full hand':'Isolate index tendon'
-    cancelAnimationFrame(transition)
-    const begin=performance.now(),from=zoom,to=Number(selected)
-    function move(now){
-      const u=Math.max(0,Math.min(1,(now-begin)/850))
-      zoom=from+(to-from)*u*u*(3-2*u)
-      paint(progress)
-      if(u<1)transition=requestAnimationFrame(move)
-    }
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){zoom=to;paint(progress)}
-    else transition=requestAnimationFrame(move)
+    transition={start:performance.now(),from:zoom,to:Number(selected)}
   }
-  new ResizeObserver(()=>{model.resize();paint(progress)}).observe(host)
+  reduced.addEventListener('change',sync)
+  document.addEventListener('visibilitychange',sync)
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting
+    sync()
+  }).observe(host)
+  new ResizeObserver(()=>{model.resize();requestDraw()}).observe(host)
 }

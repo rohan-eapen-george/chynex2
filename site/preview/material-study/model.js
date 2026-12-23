@@ -170,7 +170,7 @@ export async function createHandScene(host,{maxPixelRatio=1.5,includeGhost=true,
   if(j.joint.includes('PIP'))return 20*fdp+28*L.fds-30*ed-16*individual;
   return 36*fdp-25*ed-15*individual;
  }
- function pose(presentation={hardware:1,explode:0,spotlight:0}){
+ function pose(presentation={hardware:1,explode:0,spotlight:0},indexOnly=false){
   for(const j of joints){
    const a=jointAngle(j)*Math.PI/180;
    // The gesture study uses a parallel index curl plane. The earlier inward
@@ -178,18 +178,36 @@ export async function createHandScene(host,{maxPixelRatio=1.5,includeGhost=true,
    const axis=gestureDigits&&j.ball_part.startsWith('2nd')&&j.joint.includes('MCP')?handLateral:j.axis;
    j.group.matrix.makeRotationAxis(axis,a);j.group.matrix.setPosition(j.center.clone().sub(j.center.clone().applyMatrix4(j.group.matrix)));j.group.matrixWorldNeedsUpdate=true;
   }
-  scene.updateMatrixWorld(true);ghostHand.update();
+  root.updateMatrixWorld(true);ghostHand.update();
   const strokes={},paths=new Map(),excursions={};
-  for(const c of cables){if(c.isTwist||c.isTrunk)continue;const points=c.build(),length=measure(points);paths.set(c,points);if(c.restLength===null)c.restLength=length;(excursions[c.muscle]??=[]).push(c.restLength-length);}
+  for(const c of cables){
+   if(c.isTwist||c.isTrunk)continue;
+   // Every branch contributes to shared actuator travel, even if only
+   // the index moves. Reuse the measured length of fixed branches.
+   if(!indexOnly||c.digit==='2nd'){
+    const points=c.build();
+    paths.set(c,points);
+    c.measuredLength=measure(points);
+    if(c.restLength===null)c.restLength=c.measuredLength;
+   }
+   (excursions[c.muscle]??=[]).push(c.restLength-c.measuredLength);
+  }
   for(const d of mechanism.drives){const x=excursions[d.muscle]||[0];strokes[d.muscle]=x.reduce((a,b)=>a+b,0)/x.length;}
   mechanism.update(strokes);
   for(const c of cables){
    if(presentation.explode>=.025)continue;
    if((c.isTwist||c.isTrunk)&&presentation.hardware<=.01)continue;
    if(presentation.spotlight>.98&&c.muscle!=='fdp_index')continue;
+   if(c.isTwist||c.isTrunk){
+    // String and trunk shape depend on the drive, not camera motion.
+    const drive=muscleFor(c.muscle);
+    if(indexOnly && c.lastStroke===drive.stroke && c.lastRadius===drive.displayTwistRadius)continue;
+    c.lastStroke=drive.stroke;
+    c.lastRadius=drive.displayTwistRadius;
+   }else if(!paths.has(c))continue;
    updateTube(c,paths.get(c)||c.build());
   }
-  for(const m of markers)m.mesh.position.copy(world(m.g.part,m.g.center));
+  if(!indexOnly)for(const m of markers)m.mesh.position.copy(world(m.g.part,m.g.center));
 
  }
 
@@ -217,9 +235,11 @@ export async function createHandScene(host,{maxPixelRatio=1.5,includeGhost=true,
   const mask=`${s.hardware>.01}:${s.explode<.025}:${s.spotlight>.98}`;
   const gestureKey=s.digits? s.digits.join(','):'';
   gestureDigits=s.digits||null;
-  if(Math.abs(s.curl-previousCurl)>.0008||s.isolated!==previousIsolated||mask!==previousMask||gestureKey!==previousGesture){
+  const modeChanged=s.isolated!==previousIsolated||mask!==previousMask||gestureKey!==previousGesture;
+  if(s.curl!==previousCurl||modeChanged){
    for(const d of mechanism.drives)levels[d.muscle]=(d.kind==='deep'||d.kind==='superficial')?s.curl*(s.isolated&&d.muscle!=='fdp_index'?0:1):0;
-   pose(s);previousCurl=s.curl;previousIsolated=s.isolated;previousMask=mask;previousGesture=gestureKey;
+   const indexOnly=displayMesh && s.isolated && !s.digits && !modeChanged && !s.explode;
+   pose(s,indexOnly);previousCurl=s.curl;previousIsolated=s.isolated;previousMask=mask;previousGesture=gestureKey;
   }
   const spread=s.explode;
   for(const p of parts){
