@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Outer hand study</title>
+ <style>
+  html,body{margin:0;height:100%;background:#000;color:#aaa;font:12px/1.4 system-ui,sans-serif;overflow:hidden}
+  #scene{position:fixed;inset:0;cursor:grab;touch-action:none}
+  #scene canvas{display:block;width:100%;height:100%}
+  .label{position:fixed;top:16px;color:#ddd;pointer-events:none}
+  #a{left:16px}#b{left:calc(50% + 16px)}
+  #bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:24px;justify-content:center;padding:14px 16px;flex-wrap:wrap}
+  #bar label{display:flex;gap:8px;align-items:center}
+  @media(max-width:699px){#b{left:16px;top:calc(50% + 8px)}}
+ </style>
+</head>
+<body>
+ <div id="scene"></div>
+ <span class="label" id="a">1 · Cutaway shell</span><span class="label" id="b">2 · Contour lines</span>
+ <div id="bar">
+  <label>Reveal <input id="reveal" type="range" min="0" max="100" value="40"></label>
+  <label>Flexion <input id="curl" type="range" min="0" max="100" value="6"></label>
+ </div>
+ <script type="module">
+  import {createHandScene} from './model.js';
+  import {createOuterStudies} from './outer.js';
+  const host=document.querySelector('#scene'),reveal=document.querySelector('#reveal'),curl=document.querySelector('#curl');
+  const model=await createHandScene(host),outer=createOuterStudies(model.scene,model.ghostHand);
+  model.setDraw((r,s,c,envelope)=>outer.draw(r,s,c,envelope,host.clientWidth,host.clientHeight));
+  let turn=0,tilt=0,drag,queued=0;
+  function draw(){
+   queued=0;outer.setReveal(reveal.value/100);
+   model.frame({x:-8,y:1,z:11,distance:445,theta:-.38+turn,phi:.12+tilt,curl:curl.value/100,ghost:.65,explode:0,spotlight:0,hardware:0,isolated:false});
+  }
+  const request=()=>{if(!queued)queued=requestAnimationFrame(draw);};
+  reveal.oninput=curl.oninput=request;
+  host.onpointerdown=e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,turn,tilt};host.setPointerCapture(e.pointerId);};
+  host.onpointermove=e=>{if(!drag)return;turn=drag.turn+(e.clientX-drag.x)*.008;tilt=Math.max(-.5,Math.min(.5,drag.tilt+(e.clientY-drag.y)*.004));request();};
+  host.onpointerup=host.onpointercancel=()=>drag=null;
+  new ResizeObserver(()=>{model.resize();request();}).observe(host);
+ </script>
+</body>
+</html>

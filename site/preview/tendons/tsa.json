@@ -1,0 +1,506 @@
+{
+  "parts": [
+    {
+      "name": "finalrail",
+      "positionOffset": 0,
+      "positionCount": 18771,
+      "indexOffset": 75084,
+      "indexCount": 37662
+    },
+    {
+      "name": "finalmotorhub",
+      "positionOffset": 225732,
+      "positionCount": 19155,
+      "indexOffset": 302352,
+      "indexCount": 38478
+    },
+    {
+      "name": "NORotDisc",
+      "positionOffset": 456264,
+      "positionCount": 4590,
+      "indexOffset": 474624,
+      "indexCount": 9228
+    },
+    {
+      "name": "RotDiscMotorAttachment",
+      "positionOffset": 511536,
+      "positionCount": 4719,
+      "indexOffset": 530412,
+      "indexCount": 9474
+    }
+  ],
+  "rotation": [
+    [
+      0.9533583937427581,
+      -0.29610765310741016,
+      -0.058549388138989494
+    ],
+    [
+      0.2662340352207538,
+      0.9163216897554053,
+      -0.2991220476224937
+    ],
+    [
+      0.14222240178784348,
+      0.26958267499047606,
+      0.9524169096433961
+    ]
+  ],
+  "translation": [
+    155.9890456412644,
+    -35.39066686303837,
+    -0.8691735223669964
+  ],
+  "sourceShift": [
+    139.16765,
+    -78.8531,
+    0.62525
+  ],
+  "hubOffset": 15,
+  "lanes": [
+    {
+      "id": 0,
+      "top": [
+        22.163527946960546,
+        212,
+        26.06024897278892
+      ],
+      "bottom": [
+        21.182965778886306,
+        330,
+        24.340737100046486
+      ],
+      "key": [
+        0.49895178959521214,
+        0,
+        0.8666297431197103
+      ],
+      "rms": 0.0006061781590738489,
+      "motorCenter": [
+        22.066746383243135,
+        346,
+        22.8882840262519
+      ],
+      "rotorFace": [
+        22.066746383243135,
+        337.25,
+        22.8882840262519
+      ],
+      "muscle": "fdp_group",
+      "label": "FDP \u00b7 middle / ring / little",
+      "name": "Flexor digitorum profundus",
+      "kind": "deep",
+      "digits": [
+        "3rd",
+        "4th",
+        "5th"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 1,
+      "top": [
+        33.31134662576591,
+        212,
+        23.038900419790973
+      ],
+      "bottom": [
+        33.31135028808781,
+        330,
+        21.059450145090405
+      ],
+      "key": [
+        -0.004376671681775807,
+        0,
+        0.999990422326629
+      ],
+      "rms": 0.0006061033378539024,
+      "motorCenter": [
+        33.311349868774414,
+        346,
+        21.04098893801371
+      ],
+      "rotorFace": [
+        33.311349868774414,
+        337.25,
+        21.04098893801371
+      ],
+      "muscle": "fdp_index",
+      "label": "FDP \u00b7 index",
+      "name": "Flexor digitorum profundus",
+      "kind": "deep",
+      "digits": [
+        "2nd"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 2,
+      "top": [
+        50.30726267669988,
+        212,
+        23.13520334765262
+      ],
+      "bottom": [
+        50.5738174952884,
+        330,
+        21.173790828220813
+      ],
+      "key": [
+        -0.1373876526366538,
+        0,
+        0.9905173561846304
+      ],
+      "rms": 0.0006061652120974825,
+      "motorCenter": [
+        50.57630239062839,
+        346,
+        21.155497582753497
+      ],
+      "rotorFace": [
+        50.57630239062839,
+        337.25,
+        21.155497582753497
+      ],
+      "muscle": "fpl",
+      "label": "FPL \u00b7 thumb",
+      "name": "Flexor pollicis longus",
+      "kind": "deep",
+      "digits": [
+        "1st"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 3,
+      "top": [
+        16.240982605399456,
+        212,
+        31.37505496777545
+      ],
+      "bottom": [
+        14.735557165212791,
+        330,
+        30.089785278763237
+      ],
+      "key": [
+        0.7057722511385083,
+        0,
+        0.7084387973021258
+      ],
+      "rms": 0.0006059558419763376,
+      "motorCenter": [
+        14.848085424635144,
+        346,
+        29.074107858869766
+      ],
+      "rotorFace": [
+        14.848085424635144,
+        337.25,
+        29.074107858869766
+      ],
+      "muscle": "fds",
+      "label": "FDS \u00b7 four fingers",
+      "name": "Flexor digitorum superficialis",
+      "kind": "superficial",
+      "digits": [
+        "2nd",
+        "3rd",
+        "4th",
+        "5th"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 4,
+      "top": [
+        12.762372876581509,
+        212,
+        38.58173717030435
+      ],
+      "bottom": [
+        11.022420552868828,
+        330,
+        37.63792129726943
+      ],
+      "key": [
+        0.8796368219732084,
+        0,
+        0.475645941251341
+      ],
+      "rms": 0.0006061273803656532,
+      "motorCenter": [
+        11.0062006327841,
+        346,
+        37.629123020172116
+      ],
+      "rotorFace": [
+        11.0062006327841,
+        337.25,
+        37.629123020172116
+      ],
+      "muscle": "edm",
+      "label": "EDM \u00b7 little",
+      "name": "Extensor digiti minimi",
+      "kind": "extensor",
+      "digits": [
+        "5th"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 5,
+      "top": [
+        41.95908311397799,
+        212,
+        37.85319089616561
+      ],
+      "bottom": [
+        42.304731574809836,
+        330,
+        39.802228704979406
+      ],
+      "key": [
+        -0.5663970646412483,
+        0,
+        0.8241324924827182
+      ],
+      "rms": 0.0012778220045007627,
+      "motorCenter": [
+        43.50990206400554,
+        346,
+        41.48613207075331
+      ],
+      "rotorFace": [
+        43.50990206400554,
+        337.25,
+        41.48613207075331
+      ],
+      "muscle": "epb",
+      "label": "EPB \u00b7 thumb base segment",
+      "name": "Extensor pollicis brevis",
+      "kind": "extensor",
+      "digits": [
+        "1st"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 6,
+      "top": [
+        34.02680117004192,
+        212,
+        39.5873076197467
+      ],
+      "bottom": [
+        34.40618639463187,
+        330,
+        41.53006250030902
+      ],
+      "key": [
+        -0.7054947033973089,
+        0,
+        0.70871519207531
+      ],
+      "rms": 0.0015441561236664385,
+      "motorCenter": [
+        34.223523436652286,
+        346,
+        43.58483469221327
+      ],
+      "rotorFace": [
+        34.223523436652286,
+        337.25,
+        43.58483469221327
+      ],
+      "muscle": "ei",
+      "label": "EI \u00b7 index",
+      "name": "Extensor indicis",
+      "kind": "extensor",
+      "digits": [
+        "2nd"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 7,
+      "top": [
+        14.480970804390292,
+        212,
+        47.35067940579785
+      ],
+      "bottom": [
+        13.042726559483253,
+        330,
+        48.71070709912702
+      ],
+      "key": [
+        -0.7263092524644505,
+        0,
+        0.6873680744583145
+      ],
+      "rms": 0.0006061483827916626,
+      "motorCenter": [
+        13.029319230715434,
+        346,
+        48.723385386996796
+      ],
+      "rotorFace": [
+        13.029319230715434,
+        337.25,
+        48.723385386996796
+      ],
+      "muscle": "ed_ulnar",
+      "label": "ED \u00b7 ring / little",
+      "name": "Extensor digitorum",
+      "kind": "extensor",
+      "digits": [
+        "4th",
+        "5th"
+      ],
+      "provisional": true,
+      "restY": 243
+    },
+    {
+      "id": 8,
+      "top": [
+        25.27232726635704,
+        212,
+        46.150338022589395
+      ],
+      "bottom": [
+        25.260870362320336,
+        330,
+        47.316494233584535
+      ],
+      "key": [
+        -0.004662534862903159,
+        0,
+        0.9999891303252514
+      ],
+      "rms": 0.000660603191025902,
+      "motorCenter": [
+        25.260763947168986,
+        346,
+        47.32736479441325
+      ],
+      "rotorFace": [
+        25.260763947168986,
+        337.25,
+        47.32736479441325
+      ],
+      "muscle": "ed_radial",
+      "label": "ED \u00b7 index / middle",
+      "name": "Extensor digitorum",
+      "kind": "extensor",
+      "digits": [
+        "2nd",
+        "3rd"
+      ],
+      "provisional": true,
+      "restY": 243
+    },
+    {
+      "id": 9,
+      "top": [
+        35.935142390231064,
+        212,
+        46.94481240176646
+      ],
+      "bottom": [
+        36.35006879795179,
+        330,
+        48.88028452502124
+      ],
+      "key": [
+        -0.5732650743532792,
+        0,
+        0.8193699741427736
+      ],
+      "rms": 0.0011511805674838047,
+      "motorCenter": [
+        36.408021948072644,
+        346,
+        52.431417062547474
+      ],
+      "rotorFace": [
+        36.408021948072644,
+        337.25,
+        52.431417062547474
+      ],
+      "muscle": "epl",
+      "label": "EPL \u00b7 thumb tip",
+      "name": "Extensor pollicis longus",
+      "kind": "extensor",
+      "digits": [
+        "1st"
+      ],
+      "provisional": false,
+      "restY": 243
+    },
+    {
+      "id": 10,
+      "top": [
+        43.90119349425459,
+        212,
+        45.19801694156796
+      ],
+      "bottom": [
+        44.579176548400646,
+        330,
+        47.05774001850097
+      ],
+      "key": [
+        -0.5609051362593673,
+        0,
+        0.8278800807592005
+      ],
+      "rms": 0.0018277757934932201,
+      "motorCenter": [
+        46.47080806096395,
+        346,
+        50.470266829596625
+      ],
+      "rotorFace": [
+        46.47080806096395,
+        337.25,
+        50.470266829596625
+      ],
+      "muscle": "apl",
+      "label": "APL \u00b7 thumb metacarpal",
+      "name": "Abductor pollicis longus",
+      "kind": "abductor",
+      "digits": [
+        "1st"
+      ],
+      "provisional": false,
+      "restY": 243
+    }
+  ],
+  "notes": [
+    "Rigid placements only. Original STL meshes are unchanged.",
+    "Hand pegs seat 15 source units into the rail sockets, leaving the source 5-unit stand-off.",
+    "Motor-hub posts seat 15 source units into the rail sockets, leaving a 15-unit stand-off.",
+    "Slider centers follow fitted rail center lines, with anti-rotation tabs aligned to each keyway.",
+    "Motor bodies and shafts are schematic because no motor specification was provided.",
+    "ED allocation is provisional: index/middle and ring/little.",
+    "Shared muscle branches are a proposed routing; differential travel and load sharing are not mechanically validated."
+  ],
+  "sourceUnits": "STL source units, unscaled",
+  "mountResidual": 0.0017,
+  "sliderRadialClearance": 0.075,
+  "tsaModel": {
+    "effectiveRadius": 0.28,
+    "maxStroke": 22,
+    "minStroke": -10,
+    "preTwistReserve": 12,
+    "reference": "https://pubs.rsc.org/en/content/articlehtml/2023/sm/d3sm00067b"
+  }
+}

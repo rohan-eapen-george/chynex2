@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>ChyneX — Graphite study</title><meta name="theme-color" content="#000000">
+ <link rel="icon" href="../../favicons/fullywhite_noBackground.png">
+ <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="study.css?v=dark-2">
+</head>
+<body>
+ <header><a href="../../index.html" class="brand">ChyneX</a><span>Material study / 01</span><a href="../cinematic/">Original sequence ↗</a></header>
+ <main>
+  <section class="intro">
+   <p class="eyebrow">A quieter presence</p>
+   <h1 id="finish-title">Satin <br>graphite.</h1>
+   <p class="description" id="finish-description">Soft grey joints. Muted colored tendons.<br>A hand shaped by light and shadow.</p>
+   <div class="finish-switch" role="group" aria-label="Compare finishes">
+    <button data-finish="graphite" aria-pressed="true" disabled>Graphite study</button>
+    <button data-finish="current" aria-pressed="false" disabled>Current look</button>
+   </div>
+   <div class="palette" id="palette" aria-label="Graphite, satin grey, charcoal, and muted tendon colors">
+    <i style="--swatch:#55585a"></i><i style="--swatch:#929492"></i><i style="--swatch:#292c2e"></i><span></span><i style="--swatch:#c39169"></i><i style="--swatch:#a395b9"></i><i style="--swatch:#7eafae"></i><i style="--swatch:#9ea986"></i>
+   </div>
+   <p class="finish-note" id="finish-note">Matte polymer · satin joints · neutral smoke</p>
+  </section>
+  <section class="model-area" aria-label="Interactive hand material preview">
+   <div id="scene" role="img" aria-label="ChyneX hand in satin graphite with lighter joints and colored tendons"></div>
+   <div id="loading" role="status">Loading the detailed hand…</div>
+   <p class="drag-hint">Drag to turn the hand</p>
+  </section>
+  <section class="controls" aria-label="Inspect the finish">
+   <div class="views" role="group" aria-label="Model view">
+    <button data-view="hand" aria-pressed="true" disabled>Hand</button>
+    <button data-view="assembly" aria-pressed="false" disabled>Full assembly</button>
+    <button data-view="actuator" aria-pressed="false" disabled>Actuator</button>
+   </div>
+   <div class="motion"><label for="curl">Flexion</label><input id="curl" type="range" min="0" max="100" value="6" disabled><output id="curl-value" for="curl">6%</output></div>
+   <label class="envelope"><input id="envelope" type="checkbox" checked disabled>Outer hand</label>
+  </section>
+ </main>
+ <footer><span>Appearance preview · Original geometry and movement</span><span>Compare both finishes from the same angle.</span></footer>
+ <script type="module" src="study.js?v=dark-hand-1"></script>
+</body>
+</html>

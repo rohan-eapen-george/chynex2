@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "positions": {
+      "offset": 0,
+      "count": 388737
+    },
+    "normals": {
+      "offset": 1554948,
+      "count": 388737
+    },
+    "indices": {
+      "offset": 3109896,
+      "count": 775398
+    },
+    "skinIndices": {
+      "offset": 6211488,
+      "count": 518316
+    },
+    "skinWeights": {
+      "offset": 7248120,
+      "count": 518316
+    },
+    "cuff": {
+      "offset": 9321384,
+      "count": 129579
+    }
+  },
+  "nodes": [
+    "BaseAndmetacarpal",
+    "1st Metacarpal",
+    "1st Proximal Phalanx",
+    "1st Distal Phalanx",
+    "2nd Proximal Phalanx",
+    "2nd Middle Phalanx",
+    "2nd Distal Phalanx",
+    "3rd Proximal Phalanx",
+    "3rd Middle Phalanx",
+    "3rd Distal Phalanx",
+    "4th Proximal Phalanx",
+    "4th Middle Phalanx",
+    "4th Distal Phalanx",
+    "5th Proximal Phalanx",
+    "5th Middle Phalanx",
+    "5th Distal Phalanx"
+  ],
+  "vertexCount": 129579,
+  "triangleCount": 258466,
+  "description": "Procedural display envelope fitted around the assembled hand; not measured human skin or a printable part."
+}

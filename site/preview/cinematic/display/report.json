@@ -1,0 +1,18 @@
+{
+  "standard": {
+    "handTrianglesBefore": 3013403,
+    "handTriangles": 118985,
+    "ghostTriangles": 16000,
+    "geometryBytes": 2116416,
+    "ghostBytes": 608468,
+    "ghostNearestSourceVertexP95": 0.5947045420074958
+  },
+  "compact": {
+    "handTrianglesBefore": 3013403,
+    "handTriangles": 74585,
+    "ghostTriangles": 8000,
+    "geometryBytes": 1317264,
+    "ghostBytes": 304416,
+    "ghostNearestSourceVertexP95": 0.6106234418470398
+  }
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChyneX — joint assembly review</title><link rel="icon" href="../../favicons/fullywhite_noBackground.png"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="viewer.css"></head>
+<body><header><a href="../">ChyneX <span>/ Assembly study</span></a><span class="status" id="status">Preparing your parts…</span></header>
+<main><section class="viewer" id="viewer" aria-label="Three-dimensional assembly of your original hand parts. Drag to rotate and scroll to zoom."><div id="loading">Loading the hand assembly…</div><div class="view-tools"><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="side">Side</button><button id="reset">Reset view</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div><p class="gesture">Drag to rotate <span>·</span> Scroll to zoom</p></section>
+<aside><p class="eyebrow">Your geometry. Corrected placement.</p><h1>Every joint,<br>seated.</h1><p class="lead">Balls centered in their socket cavities. Caps matched to the integrated half.</p>
+<div class="field"><span class="field-label">Compare assembly</span><div class="segments"><button id="corrected" aria-pressed="true">Corrected</button><button id="original" aria-pressed="false">Original positions</button></div></div>
+<div class="field"><label for="focus">Inspect a joint</label><select id="focus"><option value="all">Whole hand</option></select></div>
+<div class="field"><label for="caps">Separate caps</label><select id="caps"><option value="solid">Fitted · gold</option><option value="clear">Transparent</option><option value="hidden">Hidden · see the ball</option></select></div>
+<div class="readout" aria-live="polite"><p id="joint-title">31 parts · 15 joints</p><p id="joint-note">Select a joint to inspect its seating and cap.</p></div>
+<p class="note">Static assembly review. Joint travel and stop contact are not simulated. Your printing files are unchanged.</p><a class="previous" href="../">Return to the tendon study</a>
+</aside></main><script type="module" src="viewer.js"></script></body></html>
