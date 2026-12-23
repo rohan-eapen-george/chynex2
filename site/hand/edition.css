@@ -85,11 +85,8 @@ footer{background:#eae8e2;padding-block:clamp(68px,7vw,125px) 32px;overflow:hidd
 .assembly figure:has(.ready) img{visibility:hidden}
 .assembly figcaption{position:absolute;top:calc(100% + 6px);width:100%;text-align:center;color:#bcbdb8;font-size:clamp(12px,1.1vw,14px);text-wrap:balance}
 #retryViewer{margin-left:.5em;text-decoration:underline;text-underline-offset:3px}
-.viewerHelp,.touchHelp,#handStage.ready + figcaption #viewerStatus{display:none}
-#handStage.ready + figcaption .viewerHelp{display:block}
+#handStage.ready + figcaption #viewerStatus{display:none}
 @media (pointer:coarse){
- .mouseHelp{display:none}
- .touchHelp{display:inline}
  #handStage{max-height:60svh;margin:auto}
  .assembly figure{max-height:60svh;width:100%}
 }
